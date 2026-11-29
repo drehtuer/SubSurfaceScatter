@@ -1,0 +1,48 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-x64-base",
+      "hidden": true,
+      "description": "Cross-compile for Windows x64 with clang-cl/lld-link (see .devcontainer). The project forces CMAKE_BUILD_TYPE=DEBUG, so the *_DEBUG flags select the actual optimization level and the CRT (/MD: release CRT, redistributable). The executable must end up two levels below the project dir, because it loads ../../data and ../../shaders.",
+      "generator": "Ninja",
+      "toolchainFile": "${sourceDir}/../.devcontainer/toolchain/clang-cl-msvc.cmake",
+      "warnings": { "dev": false, "deprecated": false },
+      "cacheVariables": {
+        "SubSurfaceScatter_STANDALONE": "ON",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "windows-x64",
+      "displayName": "Windows x64 (optimized)",
+      "inherits": "windows-x64-base",
+      "binaryDir": "${sourceDir}/build/windows-x64",
+      "cacheVariables": {
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/bin/Release",
+        "CMAKE_C_FLAGS_DEBUG": "/MD /O2 /Ob2 /DNDEBUG /Z7",
+        "CMAKE_CXX_FLAGS_DEBUG": "/MD /O2 /Ob2 /DNDEBUG /Z7",
+        "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF",
+        "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF"
+      }
+    },
+    {
+      "name": "windows-x64-debug",
+      "displayName": "Windows x64 (unoptimized, debug info)",
+      "inherits": "windows-x64-base",
+      "binaryDir": "${sourceDir}/build/windows-x64-debug",
+      "cacheVariables": {
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/bin/Debug",
+        "CMAKE_C_FLAGS_DEBUG": "/MD /Od /Ob0 /Z7",
+        "CMAKE_CXX_FLAGS_DEBUG": "/MD /Od /Ob0 /Z7",
+        "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/DEBUG /INCREMENTAL:NO",
+        "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/DEBUG /INCREMENTAL:NO"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-x64", "configurePreset": "windows-x64" },
+    { "name": "windows-x64-debug", "configurePreset": "windows-x64-debug" }
+  ]
+}
