@@ -736,7 +736,7 @@ void Context::clear() {
 	m_Context->ClearDepthStencilView(m_d3dDepthStencilView, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
 
 	// bind/unbind textures
-	std::vector<ID3D11ShaderResourceView*> &SRV = m_TextureManager->getSRVs();
+	std::vector<ID3D11ShaderResourceView*> SRV = m_TextureManager->getSRVs();
 	m_Context->PSSetShaderResources(0, (UINT)SRV.size(), &SRV[0]);
 }
 

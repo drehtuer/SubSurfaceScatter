@@ -444,6 +444,6 @@ ID3D11InputLayout *ShaderManager::getIL(const std::string &LayoutName) const {
 
 std::time_t ShaderManager::getLastModified(const std::wstring &Filename) const {
 	std::string P(wstr2str(Filename));
-	boost::filesystem::path &path = boost::filesystem::path(P);
+	const boost::filesystem::path path(P);
 	return boost::filesystem::last_write_time(path);
 }

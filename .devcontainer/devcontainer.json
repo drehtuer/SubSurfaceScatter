@@ -1,0 +1,28 @@
+{
+  "name": "SubSurfaceScatter – Windows x64 cross-compile",
+  // Building the image downloads the MSVC CRT, Windows SDK and DirectX SDK
+  // (June 2010) from Microsoft and accepts their license terms. See Dockerfile.
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd"
+      ],
+      "settings": {
+        "cmake.sourceDirectory": "${workspaceFolder}/SubSurfaceScatter",
+        "cmake.useCMakePresets": "always",
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "clangd.path": "/usr/local/bin/clangd",
+        "clangd.arguments": [
+          "--compile-commands-dir=${workspaceFolder}/SubSurfaceScatter/build/windows-x64",
+          "--query-driver=/usr/local/bin/clang-cl"
+        ]
+      }
+    }
+  }
+}

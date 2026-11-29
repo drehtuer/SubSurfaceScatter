@@ -30,8 +30,12 @@ void getSurfaceParamsSS(float2 texCoords, out float rho_s, out float m) {
     m = Spec.y * 0.09f + 0.23f; // magic parameters from human head shaders
 }
 
+// rho_d.png stores both of its lookup tables with v = 1 - m (the first row is the
+// roughest), so this lookup has to flip m like the Beckmann lookup in
+// Specular_KelemenSzirmayKalos does. Without the flip, the specular energy taken
+// out of the diffuse term is read for m ~ 0.7 instead of the skin's m ~ 0.3.
 float getRhoD(float rho_s, float cosTerm, float m) {
-    return 1.0f - rho_s * g_Rho_dTex.Sample(g_SamplerPoint, float2(cosTerm, m)).r;
+    return 1.0f - rho_s * g_Rho_dTex.Sample(g_SamplerPoint, float2(cosTerm, 1.0f - m)).r;
 }
 
 // attenuation.x: I
