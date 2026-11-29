@@ -23,7 +23,7 @@ void Main(VS2PS psIn, out PS2OM psOut) {
 	GETNORMAL(N);
     float3 Albedo = UNGAMMA(g_AlbedoTex.Sample(g_SamplerLinear, psIn.texCoords).xyz);
     float rho_s, m;
-    getSurfaceParamsTS(psIn.vertex3d, rho_s, m);
+    getSurfaceParamsTS(psIn.texCoords, rho_s, m);
     float3 V = normalize(getCamera() - psIn.vertex3d);
     
     // rgb: color, a: thickness
