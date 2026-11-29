@@ -69,6 +69,9 @@ void Main(VS2PS psIn, out PS2OM psOut) {
 		diffuseColor = irradiance;
 
 	diffuseColor *= pow(Albedo, 1.0f - g_blurMix);
+
+	// energy conservation for the light leaving the surface (GPU Gems 3, ch. 14)
+	diffuseColor *= getRhoD(rho_s, saturate(dot(N, V)), m);
     
     // specular
     float3 specularColor = make3(0.0f);

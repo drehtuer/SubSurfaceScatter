@@ -36,6 +36,13 @@ void Main(VS2PS psIn, out PS2OM psOut) {
 
     diffuseColor *= pow(Albedo, 1.0f - g_blurMix);
 
+    // energy conservation for the light leaving the surface (GPU Gems 3, ch. 14)
+    float3 N = normalize(uncompressVector(g_NormalMap.Sample(g_SamplerPoint, psIn.texCoords).xyz));
+    float3 V = normalize(getCamera() - g_PositionMap.Sample(g_SamplerPoint, psIn.texCoords).xyz);
+    float rho_s, m;
+    getSurfaceParamsSS(psIn.texCoords, rho_s, m);
+    diffuseColor *= getRhoD(rho_s, saturate(dot(N, V)), m);
+
     // specular
     float3 specularColor = g_SpecularMap.Sample(g_SamplerLinear, psIn.texCoords).rgb;
 
