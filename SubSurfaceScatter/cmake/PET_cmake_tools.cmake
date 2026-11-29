@@ -1159,7 +1159,9 @@ macro( create_executable
 		${CREATE_LINK_LIBRARIES} )
 
 	# Copy boost dll to bin/
-	if( WIN32 AND
+	# $(Configuration) only exists in Visual Studio projects; single-config
+	# generators (Ninja, Makefiles) already put DLLs next to the executable.
+	if( WIN32 AND CMAKE_GENERATOR MATCHES "Visual Studio" AND
 	    ${LIBRARY_TYPE} STREQUAL "SHARED" )
 		_copy_boost_dll( ${_EXEC_NAME} )
 	endif()
@@ -1216,7 +1218,9 @@ macro( create_library
 		${${PROJECT_NAME}_${SUB_RELATIV_DIR}_FILES} )
 	target_link_libraries( ${_LIB_NAME}
 		${CREATE_LINK_LIBRARIES} )
-	if( WIN32 AND
+	# $(Configuration) only exists in Visual Studio projects; single-config
+	# generators (Ninja, Makefiles) already put DLLs next to the executable.
+	if( WIN32 AND CMAKE_GENERATOR MATCHES "Visual Studio" AND
 	    ${LIBRARY_TYPE} STREQUAL "SHARED" )
 		_create_library_copy_dll( ${_LIB_NAME} )
 	endif()
